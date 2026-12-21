@@ -37,7 +37,8 @@ def begin(db):
 def insert_book(db,title,author,topic,amount):
     query(db,'INSERT INTO categories(name) VALUES(?) ON CONFLICT(name) DO NOTHING',(topic,))
     bid=query(db,'INSERT INTO books(title,author,category) SELECT ?,?,id FROM categories WHERE name=? RETURNING id',(title,author,topic)).fetchone()["id"]
-    db.cursor().executemany('INSERT INTO copies(book) VALUES(?)',[(bid,)]*amount)
+    for _ in range(amount):
+        query(db,'INSERT INTO copies(book) VALUES(?)',(bid,))
 
 def setup():
     db=connect()
