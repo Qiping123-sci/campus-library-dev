@@ -1,4 +1,7 @@
 import tempfile,os,concurrent.futures
+os.environ.pop("DATABASE_URL",None)
+if os.getenv("GITHUB_ACTIONS")=="true" and os.getenv("CI_TEST_DATABASE"):
+    os.environ["DATABASE_URL"]=os.environ["CI_TEST_DATABASE"]
 test=tempfile.TemporaryDirectory()
 os.environ['LIBRARY_DATA']=test.name
 from app import app,connect
