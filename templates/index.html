@@ -13,7 +13,7 @@
 <form class="panel" method="post" action="/book">{{token()}}<h1>新书入库</h1>{% for k,v in [('title','书名'),('author','作者'),('topic','分类')] %}<label>{{v}}<input required name="{{k}}" maxlength="60"></label>{% endfor %}<label>册数<input type="number" name="count" min="1" max="30" value="1" required></label><button>确认入库</button></form>
 {% elif view=='loans' and g.user %}
 <h1>我的借阅</h1><p>借阅上限 5 本 · 借期 30 天 · 到期前可续借一次，延长 15 天</p>
-{% for l in loans %}<section><div><small>馆藏编号 {{'%04d'|format(l.copy)}}　·　{{l.author}}</small><h2>{{l.title}}</h2>借于 {{l.borrowed}}　{{'归还于 '+l.returned if l.returned else '应还 '+l.due}}</div><span></span>
+{% for l in loans %}<section><div><small>馆藏编号 {{'%04d'|format(l['copy'])}}　·　{{l.author}}</small><h2>{{l.title}}</h2>借于 {{l.borrowed}}　{{'归还于 '+l.returned if l.returned else '应还 '+l.due}}</div><span></span>
 {% if l.returned %}已归还{% else %}{{'已逾期' if l.due<today else ('已续借' if l.renewed else '借阅中')}}{% if not l.renewed and l.due>=today %}{{act('/loan/renew/'~l.id,'续借')}}{% endif %}{{act('/loan/return/'~l.id,'归还')}}{% endif %}</section>
 {% else %}<section>还没有借阅记录。<a href="/">去看看馆藏 →</a></section>{% endfor %}
 {% else %}
