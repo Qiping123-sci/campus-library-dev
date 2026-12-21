@@ -1,0 +1,30 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+actor 访客 as V
+actor 读者 as R
+actor 馆员 as A
+R --|> V
+A --|> R
+rectangle 校园图书借阅管理系统 {
+usecase 注册账号 as register
+usecase 登录 as login
+usecase 检索馆藏 as search
+usecase 借阅图书 as borrow
+usecase 核对可借副本 as check
+usecase 归还图书 as back
+usecase 续借图书 as more
+usecase 查阅借阅记录 as history
+usecase 新书入库 as add
+}
+V --> register
+V --> login
+V --> search
+R --> borrow
+borrow ..> check : <<include>>
+R --> back
+R --> more
+R --> history
+A --> add
+@enduml
